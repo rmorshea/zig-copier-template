@@ -1,3 +1,4 @@
-# Zingine
+# Zig Copier Template
 
-A toy game engine written in Zig.
+This is a template repository for creating Zig projects using
+[Copier](https://copier.readthedocs.io/).

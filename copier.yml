@@ -1,0 +1,27 @@
+_subdirectory: template
+
+project_title:
+  type: str
+  help: "A title for the project"
+  placeholder: "My Project"
+project_description:
+  type: str
+  help: "A description for the project"
+  placeholder: "My project is awesome."
+project_name:
+  type: str
+  help: "The name of the Zig package"
+  placeholder: "my_project"
+  default: "{{ project_title.lower().replace(' ', '_') }}"
+  validator: >-
+    {% if not project_name.isidentifier() %}"Invalid Zig package name"{% endif %}
+zig_version:
+  type: str
+  help: "The minimum Zig version required to build the project"
+  default: "0.15.2"
+
+testing:
+  type: yaml
+  help: "Used to test the template itself"
+  when: false
+  default: false
