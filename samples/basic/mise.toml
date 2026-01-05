@@ -1,0 +1,5 @@
+[tools]
+zig = "0.15.2" # Keep compatible with minimum_zig_version in build.zig.zon
+
+[tasks.lint]
+run = "zig fmt src build"

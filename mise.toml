@@ -1,3 +1,9 @@
+# used to run tasks in generated sample projects
+experimental_monorepo_root = true
+
 [tools]
 copier = "9.11.0"
 uv = "0.9.21"
+
+[tasks.lint]
+run = "mise run //samples/...:lint"

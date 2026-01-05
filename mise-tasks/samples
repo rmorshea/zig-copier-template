@@ -29,16 +29,11 @@ yaml = YAML()
 GITHUB_WORKSPACE_PATTERN = re.compile(r"\$\{\{ *github\.workspace *\}\}")
 
 
-@click.group()
-def main():
-    """A collection of dev utilities."""
-
-
-@main.command("gen")
+@click.command()
 @click.option("--check", is_flag=True, help="Check sample projects.")
 @click.option("--fresh", is_flag=True, help="Delete existing sample projects.")
 @click.option("--diff", is_flag=True, help="Check if there's a diff.")
-def gen(check: bool, fresh: bool, diff: bool):
+def main(check: bool, fresh: bool, diff: bool):
     """Generate sample projects."""
     for answers_file in ANSWERS_DIR.glob("*.yml"):
         output_dir = SAMPLES_DIR / answers_file.stem
@@ -56,8 +51,7 @@ def gen(check: bool, fresh: bool, diff: bool):
             ]
         )
 
-        run(["uv", "run", FILE.name, "lint"], cwd=output_dir)
-        run(["uv", "run", FILE.name, "cov"], cwd=output_dir)
+        run(["mise", "run", "//samples/...:lint"])
 
         # copy workflow files to .github/workflows
         sample_check_workflow_yml = output_dir / ".github" / "workflows" / "check.yml"
