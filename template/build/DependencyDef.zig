@@ -1,4 +1,4 @@
-//! Definition of a dependency with its modules and artifacts.
+//! Defines the modules and artifacts a dependency provides.
 
 const std = @import("std");
 

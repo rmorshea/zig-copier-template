@@ -1,5 +1,11 @@
 [tools]
-zig = "0.15.2" # Keep compatible with minimum_zig_version in build.zig.zon
+zig = "0.15.2"
+
+[tasks.build]
+run = "zig build"
 
 [tasks.lint]
-run = "zig fmt src build"
+run = "zig fmt src build build.zig"
+
+[tasks.test]
+run = "zig build test --summary all"

@@ -1,5 +1,3 @@
-_subdirectory: template
-
 project_title:
   type: str
   help: "A title for the project"
@@ -25,3 +23,5 @@ testing:
   help: "Used to test the template itself"
   when: false
   default: false
+
+_subdirectory: template
